@@ -7,11 +7,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查 · 酌酒听风机场测评</title>
-<meta name="description" content="软件下载或安装失败怎么办？核对 EXE、DMG、APK、ZIP、DEB、RPM、系统架构、订阅格式和配置备份，再检查连接问题。">
+<meta name="description" content="客户端下载、安装、订阅导入或连接失败时，先确认卡在哪个环节，再核对安装包来源、系统版本和芯片架构。文章解释常见文件后缀、源码与安装程序的区别，说明正式版选择、包名或签名冲突、订阅格式和系统代理检查。更新前备份配置，按同一网页逐项对照节点与网络；求助时记录客户端版本、报错文字和复现步骤，并遮挡订阅地址、二维码及账号凭据。">
 <meta name="keywords" content="客户端安装失败,安装包不兼容,订阅导入失败,已连接打不开网页,客户端下载问题">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.zjtf.org/posts/client-download-install-faq/">
 <meta property="og:title" content="客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查">
-<meta property="og:description" content="软件下载或安装失败怎么办？核对 EXE、DMG、APK、ZIP、DEB、RPM、系统架构、订阅格式和配置备份，再检查连接问题。">
+<meta property="og:description" content="客户端下载、安装、订阅导入或连接失败时，先确认卡在哪个环节，再核对安装包来源、系统版本和芯片架构。文章解释常见文件后缀、源码与安装程序的区别，说明正式版选择、包名或签名冲突、订阅格式和系统代理检查。更新前备份配置，按同一网页逐项对照节点与网络；求助时记录客户端版本、报错文字和复现步骤，并遮挡订阅地址、二维码及账号凭据。">
 <meta property="og:url" content="https://www.zjtf.org/posts/client-download-install-faq/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="酌酒听风机场测评">
@@ -19,10 +19,10 @@
 <meta property="og:image" content="https://www.zjtf.org/assets/media/c32fbfd2-625e-446a-ad53-44dcd2bdfda7.webp"><meta property="og:image:alt" content="客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查">
-<meta name="twitter:description" content="软件下载或安装失败怎么办？核对 EXE、DMG、APK、ZIP、DEB、RPM、系统架构、订阅格式和配置备份，再检查连接问题。">
+<meta name="twitter:description" content="客户端下载、安装、订阅导入或连接失败时，先确认卡在哪个环节，再核对安装包来源、系统版本和芯片架构。文章解释常见文件后缀、源码与安装程序的区别，说明正式版选择、包名或签名冲突、订阅格式和系统代理检查。更新前备份配置，按同一网页逐项对照节点与网络；求助时记录客户端版本、报错文字和复现步骤，并遮挡订阅地址、二维码及账号凭据。">
 <meta name="twitter:image" content="https://www.zjtf.org/assets/media/c32fbfd2-625e-446a-ad53-44dcd2bdfda7.webp">
-<meta name="author" content="酌酒听风"><meta property="article:published_time" content="2026-10-11T20:46:59&#43;08:00"><meta property="article:modified_time" content="2026-12-03T01:51:25&#43;08:00"><meta property="article:tag" content="客户端与连接教程">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.zjtf.org/posts/client-download-install-faq/#article","@type":"BlogPosting","author":{"@type":"Person","name":"酌酒听风"},"dateModified":"2026-12-03T01:51:25+08:00","datePublished":"2026-10-11T20:46:59+08:00","description":"软件下载或安装失败怎么办？核对 EXE、DMG、APK、ZIP、DEB、RPM、系统架构、订阅格式和配置备份，再检查连接问题。","headline":"客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.zjtf.org/posts/client-download-install-faq/","@type":"WebPage"},"url":"https://www.zjtf.org/posts/client-download-install-faq/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.zjtf.org/","name":"酌酒听风机场测评","position":1},{"@type":"ListItem","item":"https://www.zjtf.org/posts/client-download-install-faq/","name":"客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查","position":2}]}]}</script>
+<meta name="author" content="酌酒听风"><meta property="article:published_time" content="2026-10-11T20:46:59&#43;08:00"><meta property="article:modified_time" content="2026-12-04T21:13:24&#43;08:00"><meta property="article:tag" content="客户端与连接教程">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.zjtf.org/posts/client-download-install-faq/#article","@type":"BlogPosting","author":{"@type":"Person","name":"酌酒听风"},"dateModified":"2026-12-04T21:13:24+08:00","datePublished":"2026-10-11T20:46:59+08:00","description":"客户端下载、安装、订阅导入或连接失败时，先确认卡在哪个环节，再核对安装包来源、系统版本和芯片架构。文章解释常见文件后缀、源码与安装程序的区别，说明正式版选择、包名或签名冲突、订阅格式和系统代理检查。更新前备份配置，按同一网页逐项对照节点与网络；求助时记录客户端版本、报错文字和复现步骤，并遮挡订阅地址、二维码及账号凭据。","headline":"客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.zjtf.org/posts/client-download-install-faq/","@type":"WebPage"},"url":"https://www.zjtf.org/posts/client-download-install-faq/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.zjtf.org/","name":"酌酒听风机场测评","position":1},{"@type":"ListItem","item":"https://www.zjtf.org/posts/client-download-install-faq/","name":"客户端安装常见问题：安装包不兼容、订阅导入失败与连接排查","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.zjtf.org/assets/theme/style.css">

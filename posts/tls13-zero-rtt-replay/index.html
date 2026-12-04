@@ -7,11 +7,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TLS 1.3 的 0-RTT 为什么不是“免费加速”？先看重放风险 · 酌酒听风机场测评</title>
-<meta name="description" content="TLS 1.3的0-RTT为什么不一定启用？理解早期数据、回退和重放风险，避免把热连接误写成节点加速。">
+<meta name="description" content="TLS 1.3 的 0-RTT 为何不一定启用？说明会话恢复、握手回退与重放风险，区分首次连接和连续访问的表现。列出冷启动、热连接及 DNS、TCP、TLS、首字节时间的记录方法，帮助排除缓存和连接复用造成的误判。登录、支付等会改变服务端状态的请求不用于此类实验，无法确认早期数据是否被接受时，只报告可观察的时间结果。">
 <meta name="keywords" content="TLS 1.3,0-RTT,早期数据,重放风险,机场协议">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.zjtf.org/posts/tls13-zero-rtt-replay/">
 <meta property="og:title" content="TLS 1.3 的 0-RTT 为什么不是“免费加速”？先看重放风险">
-<meta property="og:description" content="TLS 1.3的0-RTT为什么不一定启用？理解早期数据、回退和重放风险，避免把热连接误写成节点加速。">
+<meta property="og:description" content="TLS 1.3 的 0-RTT 为何不一定启用？说明会话恢复、握手回退与重放风险，区分首次连接和连续访问的表现。列出冷启动、热连接及 DNS、TCP、TLS、首字节时间的记录方法，帮助排除缓存和连接复用造成的误判。登录、支付等会改变服务端状态的请求不用于此类实验，无法确认早期数据是否被接受时，只报告可观察的时间结果。">
 <meta property="og:url" content="https://www.zjtf.org/posts/tls13-zero-rtt-replay/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="酌酒听风机场测评">
@@ -19,10 +19,10 @@
 <meta property="og:image" content="https://www.zjtf.org/assets/media/c17e1057-7719-443f-8042-4af3d1ef0d2d.webp"><meta property="og:image:alt" content="酌酒听风机场测评">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TLS 1.3 的 0-RTT 为什么不是“免费加速”？先看重放风险">
-<meta name="twitter:description" content="TLS 1.3的0-RTT为什么不一定启用？理解早期数据、回退和重放风险，避免把热连接误写成节点加速。">
+<meta name="twitter:description" content="TLS 1.3 的 0-RTT 为何不一定启用？说明会话恢复、握手回退与重放风险，区分首次连接和连续访问的表现。列出冷启动、热连接及 DNS、TCP、TLS、首字节时间的记录方法，帮助排除缓存和连接复用造成的误判。登录、支付等会改变服务端状态的请求不用于此类实验，无法确认早期数据是否被接受时，只报告可观察的时间结果。">
 <meta name="twitter:image" content="https://www.zjtf.org/assets/media/c17e1057-7719-443f-8042-4af3d1ef0d2d.webp">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-28T09:07:13&#43;08:00"><meta property="article:modified_time" content="2026-09-28T09:07:35&#43;08:00"><meta property="article:tag" content="客户端与连接教程">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-09-28T09:07:35+08:00","datePublished":"2026-09-28T09:07:13+08:00","description":"TLS 1.3的0-RTT为什么不一定启用？理解早期数据、回退和重放风险，避免把热连接误写成节点加速。","headline":"TLS 1.3 的 0-RTT 为什么不是“免费加速”？先看重放风险","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/","@type":"WebPage"},"url":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.zjtf.org/","name":"酌酒听风机场测评","position":1},{"@type":"ListItem","item":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/","name":"TLS 1.3 的 0-RTT 为什么不是“免费加速”？先看重放风险","position":2}]}]}</script>
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-28T09:07:13&#43;08:00"><meta property="article:modified_time" content="2026-12-04T21:14:08&#43;08:00"><meta property="article:tag" content="客户端与连接教程">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/#article","@type":"BlogPosting","author":{"@type":"Person","name":"王牌飞行员"},"dateModified":"2026-12-04T21:14:08+08:00","datePublished":"2026-09-28T09:07:13+08:00","description":"TLS 1.3 的 0-RTT 为何不一定启用？说明会话恢复、握手回退与重放风险，区分首次连接和连续访问的表现。列出冷启动、热连接及 DNS、TCP、TLS、首字节时间的记录方法，帮助排除缓存和连接复用造成的误判。登录、支付等会改变服务端状态的请求不用于此类实验，无法确认早期数据是否被接受时，只报告可观察的时间结果。","headline":"TLS 1.3 的 0-RTT 为什么不是“免费加速”？先看重放风险","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/","@type":"WebPage"},"url":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.zjtf.org/","name":"酌酒听风机场测评","position":1},{"@type":"ListItem","item":"https://www.zjtf.org/posts/tls13-zero-rtt-replay/","name":"TLS 1.3 的 0-RTT 为什么不是“免费加速”？先看重放风险","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.zjtf.org/assets/theme/style.css">

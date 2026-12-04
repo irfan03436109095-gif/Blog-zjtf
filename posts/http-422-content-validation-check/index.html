@@ -7,11 +7,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTTP 422 是机场拦截吗？分清格式正确与内容校验失败 · 酌酒听风机场测评</title>
-<meta name="description" content="遇到 HTTP 422 怎样判断？先核对请求内容是否被服务器理解，再查看字段校验提示，不把业务拒绝误判为机场断线。">
+<meta name="description" content="遇到 HTTP 422，先核对响应来源、字段取值和业务条件，区分内容校验失败、媒体类型不支持与连接故障。结合服务文档只修正明确指出的字段，再检查目标操作是否实际完成，并保存脱敏的状态与结果记录。">
 <meta name="keywords" content="HTTP 422,请求校验,HTTP 415,机场网络排障">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.zjtf.org/posts/http-422-content-validation-check/">
 <meta property="og:title" content="HTTP 422 是机场拦截吗？分清格式正确与内容校验失败">
-<meta property="og:description" content="遇到 HTTP 422 怎样判断？先核对请求内容是否被服务器理解，再查看字段校验提示，不把业务拒绝误判为机场断线。">
+<meta property="og:description" content="遇到 HTTP 422，先核对响应来源、字段取值和业务条件，区分内容校验失败、媒体类型不支持与连接故障。结合服务文档只修正明确指出的字段，再检查目标操作是否实际完成，并保存脱敏的状态与结果记录。">
 <meta property="og:url" content="https://www.zjtf.org/posts/http-422-content-validation-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="酌酒听风机场测评">
@@ -19,10 +19,10 @@
 <meta property="og:image" content="https://www.zjtf.org/assets/media/b9470ab1-72b5-43df-a40a-39afb40479b9.webp"><meta property="og:image:alt" content="HTTP 422 是机场拦截吗？分清格式正确与内容校验失败">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HTTP 422 是机场拦截吗？分清格式正确与内容校验失败">
-<meta name="twitter:description" content="遇到 HTTP 422 怎样判断？先核对请求内容是否被服务器理解，再查看字段校验提示，不把业务拒绝误判为机场断线。">
+<meta name="twitter:description" content="遇到 HTTP 422，先核对响应来源、字段取值和业务条件，区分内容校验失败、媒体类型不支持与连接故障。结合服务文档只修正明确指出的字段，再检查目标操作是否实际完成，并保存脱敏的状态与结果记录。">
 <meta name="twitter:image" content="https://www.zjtf.org/assets/media/b9470ab1-72b5-43df-a40a-39afb40479b9.webp">
-<meta name="author" content="酌酒听风"><meta property="article:published_time" content="2026-11-11T09:23:02&#43;08:00"><meta property="article:modified_time" content="2026-11-11T09:23:06&#43;08:00"><meta property="article:tag" content="机场选购与网络排障"><meta property="article:tag" content="客户端与连接教程">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.zjtf.org/posts/http-422-content-validation-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"酌酒听风"},"dateModified":"2026-11-11T09:23:06+08:00","datePublished":"2026-11-11T09:23:02+08:00","description":"遇到 HTTP 422 怎样判断？先核对请求内容是否被服务器理解，再查看字段校验提示，不把业务拒绝误判为机场断线。","headline":"HTTP 422 是机场拦截吗？分清格式正确与内容校验失败","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.zjtf.org/posts/http-422-content-validation-check/","@type":"WebPage"},"url":"https://www.zjtf.org/posts/http-422-content-validation-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.zjtf.org/","name":"酌酒听风机场测评","position":1},{"@type":"ListItem","item":"https://www.zjtf.org/posts/http-422-content-validation-check/","name":"HTTP 422 是机场拦截吗？分清格式正确与内容校验失败","position":2}]}]}</script>
+<meta name="author" content="酌酒听风"><meta property="article:published_time" content="2026-11-11T09:23:02&#43;08:00"><meta property="article:modified_time" content="2026-12-04T21:13:03&#43;08:00"><meta property="article:tag" content="机场选购与网络排障"><meta property="article:tag" content="客户端与连接教程">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.zjtf.org/posts/http-422-content-validation-check/#article","@type":"BlogPosting","author":{"@type":"Person","name":"酌酒听风"},"dateModified":"2026-12-04T21:13:03+08:00","datePublished":"2026-11-11T09:23:02+08:00","description":"遇到 HTTP 422，先核对响应来源、字段取值和业务条件，区分内容校验失败、媒体类型不支持与连接故障。结合服务文档只修正明确指出的字段，再检查目标操作是否实际完成，并保存脱敏的状态与结果记录。","headline":"HTTP 422 是机场拦截吗？分清格式正确与内容校验失败","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://www.zjtf.org/posts/http-422-content-validation-check/","@type":"WebPage"},"url":"https://www.zjtf.org/posts/http-422-content-validation-check/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.zjtf.org/","name":"酌酒听风机场测评","position":1},{"@type":"ListItem","item":"https://www.zjtf.org/posts/http-422-content-validation-check/","name":"HTTP 422 是机场拦截吗？分清格式正确与内容校验失败","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.zjtf.org/assets/theme/style.css">
